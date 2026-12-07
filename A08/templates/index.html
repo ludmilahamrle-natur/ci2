@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMILES lookup | ChEMBL</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <p class="eyebrow">CHEMICAL COMPOUND LOOKUP</p>
+      <h1>Search ChEMBL by SMILES</h1>
+      <p class="lead">Enter a chemical structure as a SMILES string to see information about the first matching ChEMBL compound.</p>
+    </header>
+
+    <section class="card search-card" aria-labelledby="search-heading">
+      <h2 id="search-heading">Structure</h2>
+      <form method="post" action="{{ url_for('index') }}">
+        <label for="smiles">SMILES</label>
+        <textarea id="smiles" name="smiles" rows="3" required maxlength="1000" placeholder="For example: O=C(O)CC(O)C(=O)O">{{ smiles }}</textarea>
+        <p class="hint">The app searches ChEMBL's molecule records and shows the first match.</p>
+        <button type="submit">Find compound</button>
+      </form>
+    </section>
+
+    {% if error %}
+    <section class="notice error" role="alert">
+      <h2>Search unavailable</h2>
+      <p>{{ error }}</p>
+    </section>
+    {% endif %}
+
+    {% if compound %}
+    <section class="card result-card" aria-labelledby="result-heading">
+      <div class="result-heading">
+        <div>
+          <p class="eyebrow">FIRST MATCH</p>
+          <h2 id="result-heading">{{ compound.name }}</h2>
+        </div>
+        <a class="id-badge" href="{{ compound.chembl_url }}" target="_blank" rel="noopener noreferrer">{{ compound.chembl_id }}</a>
+      </div>
+      <dl class="details">
+        <div><dt>Molecule type</dt><dd>{{ compound.molecule_type }}</dd></div>
+        <div><dt>Molecular formula</dt><dd>{{ compound.formula }}</dd></div>
+        <div><dt>Molecular weight</dt><dd>{{ compound.molecular_weight }}{% if compound.molecular_weight != 'Not available in ChEMBL' %} g/mol{% endif %}</dd></div>
+        <div><dt>Canonical SMILES</dt><dd class="code-value">{{ compound.canonical_smiles }}</dd></div>
+        <div><dt>Standard InChIKey</dt><dd class="code-value">{{ compound.inchi_key }}</dd></div>
+        <div><dt>ALogP</dt><dd>{{ compound.alogp }}</dd></div>
+        <div><dt>H-bond acceptors</dt><dd>{{ compound.hba }}</dd></div>
+        <div><dt>H-bond donors</dt><dd>{{ compound.hbd }}</dd></div>
+        <div><dt>Polar surface area</dt><dd>{{ compound.psa }}{% if compound.psa != 'Not available in ChEMBL' %} Å²{% endif %}</dd></div>
+        <div><dt>Rotatable bonds</dt><dd>{{ compound.rotatable_bonds }}</dd></div>
+        <div><dt>Maximum clinical phase</dt><dd>{{ compound.max_phase }}</dd></div>
+        <div><dt>First approval year</dt><dd>{{ compound.first_approval }}</dd></div>
+        <div><dt>Natural product</dt><dd>{{ compound.natural_product }}</dd></div>
+      </dl>
+      <p class="source">Data from the <a href="https://www.ebi.ac.uk/chembl/" target="_blank" rel="noopener noreferrer">ChEMBL database</a>.</p>
+    </section>
+    {% endif %}
+
+    <footer>ChEMBL structure lookup · SMILES matching</footer>
+  </main>
+</body>
+</html>
