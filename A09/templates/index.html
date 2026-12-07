@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMILES lookup | ChEMBL</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <p class="eyebrow">CHEMICAL COMPOUND LOOKUP</p>
+      <h1>Search ChEMBL by SMILES</h1>
+      <p class="lead">Enter a chemical structure to see ChEMBL information and a rendered 3D model.</p>
+    </header>
+
+    <section class="card search-card" aria-labelledby="search-heading">
+      <h2 id="search-heading">Structure</h2>
+      <form id="search-form" data-api-url="{{ url_for('api_search') }}">
+        <label for="smiles">SMILES</label>
+        <textarea id="smiles" name="smiles" rows="3" required maxlength="1000" placeholder="For example: O=C(O)CC(O)C(=O)O"></textarea>
+        <p class="hint">The app searches ChEMBL for an exact SMILES match and displays the first result.</p>
+        <button id="submit-button" type="submit">Find compound</button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section id="error-panel" class="notice error" role="alert" hidden>
+      <h2>Search unavailable</h2>
+      <p id="error-message"></p>
+    </section>
+
+    <section id="result-panel" class="card result-card" aria-labelledby="result-heading" hidden>
+      <div class="result-heading">
+        <div>
+          <p id="match-count" class="eyebrow">FIRST MATCH</p>
+          <h2 id="result-heading"></h2>
+        </div>
+        <a id="chembl-id" class="id-badge" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+
+      <div class="result-grid">
+        <div class="structure-panel">
+          <h3>3D structure</h3>
+          <img id="molecule-image" alt="3D rendering of the submitted molecule" hidden>
+        </div>
+        <dl id="compound-details" class="details"></dl>
+      </div>
+      <p class="source">Data from the <a href="https://www.ebi.ac.uk/chembl/" target="_blank" rel="noopener noreferrer">ChEMBL database</a>. Structure image generated with Open Babel and POV-Ray.</p>
+    </section>
+
+    <footer>ChEMBL structure lookup · SMILES matching</footer>
+  </main>
+</body>
+</html>
